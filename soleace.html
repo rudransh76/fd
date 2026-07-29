@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friendship Day!</title>
+    <style>
+        /* =========================================
+           CUSTOMIZATION ZONE: CHANGE THEME COLORS
+           ========================================= */
+        :root {
+            --bg-color: #ffd1dc;          /* Main pink background */
+            --box-bg: rgba(255, 255, 255, 0.7); /* White box background */
+            --text-color: #d81b60;        /* Main heading text color */
+            --paragraph-color: #555;      /* Normal text color */
+            --yes-btn-color: #ff4081;     /* Color of the YES button */
+            --no-btn-color: #f8bbd0;      /* Color of the NO button */
+            --next-btn-color: #673ab7;    /* Color of the NEXT buttons */
+        }
+        @keyframes blinker {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .blink-me {
+            animation: blinker 2s linear infinite;
+        }
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            color: var(--text-color);
+            overflow-x: hidden; 
+            overflow-y: auto; 
+            margin: 0;
+            padding: 40px 20px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh; 
+            box-sizing: border-box;
+            transition: background-color 0.5s ease;
+        }
+        
+        .container {
+            background-color: var(--box-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: auto; 
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--paragraph-color);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* --- SLIDER STYLES --- */
+       .slider-container {
+            position: relative;
+            width: 100%;
+            height: 450px; /* <-- MADE THIS NUMBER BIGGER */
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;          /* <-- ADDS THIS: Anchors to the top */
+            left: 0;         /* <-- ADDS THIS: Anchors to the left edge */
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* <-- CHANGED THIS WORD TO CONTAIN */
+            
+            object-position: center; 
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* --- BUTTON STYLES --- */
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column; 
+            width: 100%;
+        }
+
+        .buttons-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: white;
+            z-index: 10;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .next-btn {
+            background-color: var(--next-btn-color);
+            margin-top: 20px;
+        }
+
+        #yesBtn {
+            background-color: var(--yes-btn-color);
+        }
+
+        #noBtn {
+            background-color: var(--no-btn-color);
+            color: #880e4f;
+        }
+
+        #memories-screen, #question-screen {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         SCREEN 1: GREETING (YOUR STORY)
+         ========================================= -->
+    <div class="container" id="greeting-screen">
+        <h1>Happy Friendship Day! 💖</h1>
+        
+        <!-- 3 Local GIFs on Page 1 -->
+        <div style="display: flex; justify-content: center; gap: 15px; margin: 20px 0; width: 100%;">
+            <img src="1.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;" alt="GIF 1">
+            <img src="2.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;" alt="GIF 2">
+            <img src="3.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;" alt="GIF 3">
+        </div>
+        <button class="btn next-btn" onclick="showMemories()">Take a trip down memory lane ➔</button>
+    </div>
+
+    <!-- =========================================
+         SCREEN 2: MEMORIES SLIDER
+         ========================================= -->
+    <div class="container" id="memories-screen">
+        <p>
+            Do you remember the very first day we met?<br>
+            <strong>June 26.</strong>
+        </p>
+        <h1>Our Best Memories ✨</h1>
+        
+        <div class="slider-container">
+            <img src="1.png" class="slide active" alt="Memory 1">
+            <img src="2.png" class="slide" alt="Memory 2">
+            <img src="3.png" class="slide" alt="Memory 3">
+            <img src="4.png" class="slide" alt="Memory 4">
+        </div>
+        <p>
+            I didn't even know who you were. We met only because my facilitator wasn't taking my class, and there you were—a facilitator teaching so confidently and smartly. At that moment, you were just another person I'd probably never meet again... or at least, that's what I thought.
+        </p>
+        <img src="5.gif" style="width: 150px; border-radius: 15px; margin: 20px 0;" alt="Cute GIF">
+        <p>
+            But somehow, life had different plans. We met again during the WDE course. This time, both our facilitators were absent, and we ended up facilitating together. Then came the breakout room that somehow turned into our little group. I still don't know how everything happened so naturally.
+        </p>
+
+        <p>
+            Soon, you became my Expo partner. What started as project discussions slowly turned into late-night conversations. Then came <strong>10th July</strong>, the night I shared my story with you. I don't know what changed after that, but somewhere between those conversations, we stopped being just teammates and became friends.
+        </p>
+        <img src="4.gif" style="width: 150px; border-radius: 15px; margin: 20px 0;" alt="Cute GIF">
+        <p>
+            Looking back now, it's funny how a few unexpected moments, a missed class, a breakout room, and one late-night conversation changed everything. I'm really grateful that life made our paths cross. Thank you for being someone who listened without judging, supported without being asked, and made this journey so much more meaningful.
+        </p>
+        <img src="6.gif" style="width: 150px; border-radius: 15px; margin: 20px 0;" alt="Cute GIF">
+        <p>
+            Some people enter our lives with a reason, and I truly believe you were one of them.<br>
+            <strong>Happy Friendship Day. ❤️</strong>
+        </p>
+
+        <p style="font-style: italic; color: var(--yes-btn-color); font-weight: bold; font-size: 1.3rem;">
+            "Some friendships aren't planned—they're simply meant to happen."
+        </p>
+
+        <p>I cherish every single memory we've made together...</p>
+        
+        <button class="btn next-btn" onclick="showQuestion()">I have a question... ➔</button>
+    </div>
+
+    <!-- =========================================
+         SCREEN 3: THE CUTE QUESTION
+         ========================================= -->
+    <div class="container" id="question-screen">
+        <h1>So... 🥺</h1>
+        <div style="font-size: 3.5rem; margin: 15px 0;">🎀 💕 🎀</div>
+        
+        <h2>Will you be my forever best friend?</h2>
+        
+        <div class="button-container">
+            <div class="buttons-row">
+                <button id="yesBtn" class="btn" onclick="celebrate()">YES!</button>
+                <button id="noBtn" class="btn" onmouseover="runAway()" ontouchstart="runAway()">NO</button>
+            </div>
+            
+            <!-- 🌟 The Row of 3 Local GIFs that pops up when NO is hovered! 🌟 -->
+            <div id="sad-gifs-row" style="display: none; justify-content: center; gap: 15px; margin-top: 20px; width: 100%;">
+                <img src="peach-goma.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;" alt="GIF 1">
+                <img src="heart-broken-broken-heart.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;" alt="GIF 2">
+                <img src="peach-and.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;" alt="GIF 3">
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT / LOGIC
+         ========================================= -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        let slideInterval;
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function showMemories() {
+            document.getElementById('greeting-screen').style.display = 'none';
+            document.getElementById('memories-screen').style.display = 'flex';
+            window.scrollTo(0, 0); 
+            slideInterval = setInterval(nextSlide, 3000);
+        }
+
+        function showQuestion() {
+            document.getElementById('memories-screen').style.display = 'none';
+            document.getElementById('question-screen').style.display = 'flex';
+            window.scrollTo(0, 0); 
+            clearInterval(slideInterval); 
+        }
+
+        // --- RUN AWAY LOGIC ---
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const sadGifsRow = document.getElementById('sad-gifs-row');
+            
+            // Show the row of 3 local GIFs when they try to click NO
+            if (sadGifsRow) {
+                sadGifsRow.style.display = 'flex';
+            }
+            
+            if (btn.parentElement !== document.body) {
+                document.body.appendChild(btn);
+            }
+
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            
+            const btnWidth = btn.offsetWidth || 100;
+            const btnHeight = btn.offsetHeight || 50;
+            
+            const randomX = Math.floor(Math.random() * (screenWidth - btnWidth));
+            const randomY = Math.floor(Math.random() * (screenHeight - btnHeight));
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            const content = document.getElementById('question-screen');
+            content.innerHTML = `
+                <h1>YAY! 🎉</h1>
+                <img src="https://media.tenor.com/0sX-o2L6OQoAAAAi/peach-cat-hug.gif" style="border-radius: 15px; width: 220px; margin: 15px 0;">
+                <h2>I knew you couldn't say no!</h2>
+                <p>You're stuck with me forever now! Happy Friendship Day!</p>
+            `;
+            
+            const noButton = document.getElementById('noBtn');
+            if(noButton) noButton.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

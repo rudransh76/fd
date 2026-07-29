@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friendship Day!Qurat 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+    /* =========================================
+       CUSTOMIZATION ZONE: THEME
+       ========================================= */
+    :root {
+        --bg-a: #ffd6e8;
+        --bg-b: #ffe9c7;
+        --bg-c: #d9f0ff;
+        --box-bg: rgba(255, 255, 255, 0.78);
+        --text-color: #e0457b;
+        --paragraph-color: #6b5b6e;
+        --yes-btn-color: #ff5da2;
+        --no-btn-color: #ffd3e6;
+        --accent: #7b5fd9;
+        --gold: #ffb703;
+    }
+
+    * { box-sizing: border-box; }
+
+    @keyframes floatUp {
+        0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+        10%  { opacity: 0.9; }
+        90%  { opacity: 0.7; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.6); opacity: 0; }
+        60% { transform: scale(1.08); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes bgShift {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes sparkle {
+        0%, 100% { opacity: 0.4; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    body {
+        background: linear-gradient(120deg, var(--bg-a), var(--bg-c), var(--bg-b), var(--bg-a));
+        background-size: 300% 300%;
+        animation: bgShift 18s ease infinite;
+        font-family: 'Quicksand', sans-serif;
+        text-align: center;
+        color: var(--text-color);
+        overflow-x: hidden;
+        overflow-y: auto;
+        margin: 0;
+        padding: 40px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    /* floating background hearts */
+    .float-heart {
+        position: fixed;
+        bottom: -50px;
+        font-size: 1.6rem;
+        animation: floatUp linear infinite;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.8;
+        user-select: none;
+    }
+
+    .container {
+        background-color: var(--box-bg);
+        padding: 36px 30px;
+        border-radius: 26px;
+        box-shadow: 0 10px 30px rgba(224, 69, 123, 0.2);
+        max-width: 600px;
+        width: 100%;
+        backdrop-filter: blur(12px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: auto;
+        position: relative;
+        z-index: 1;
+        border: 2px dashed rgba(224, 69, 123, 0.25);
+        animation: pop 0.6s ease;
+    }
+
+    h1 {
+        font-family: 'Baloo 2', cursive;
+        font-size: 2.3rem;
+        margin-bottom: 6px;
+        text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+    }
+
+    h2 {
+        font-family: 'Baloo 2', cursive;
+        color: var(--accent);
+    }
+
+    .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: var(--gold);
+        color: #6b4400;
+        padding: 4px 14px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+        font-weight: 700;
+        animation: wiggle 2.4s ease-in-out infinite;
+    }
+
+    p {
+        font-size: 1.05rem;
+        color: var(--paragraph-color);
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .doodle-divider {
+        font-size: 1.2rem;
+        letter-spacing: 10px;
+        color: var(--accent);
+        margin: 6px 0 18px;
+        animation: sparkle 2s ease-in-out infinite;
+    }
+
+    /* --- SLIDER --- */
+    .slider-container {
+        position: relative;
+        width: 100%;
+        height: 420px;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        border: 4px solid white;
+    }
+
+    .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        background: #fff;
+    }
+
+    .slide.active { opacity: 1; }
+
+    .slide-caption {
+        margin-top: -8px;
+        margin-bottom: 18px;
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    /* --- BUTTONS --- */
+    .button-container {
+        margin-top: 26px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .buttons-row { display: flex; gap: 20px; }
+
+    .btn {
+        padding: 13px 32px;
+        font-size: 1.35rem;
+        font-family: 'Baloo 2', cursive;
+        font-weight: 700;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        color: white;
+        z-index: 10;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+    }
+
+    .btn:hover {
+        transform: translateY(-3px) scale(1.06);
+        box-shadow: 0 9px 0 rgba(0,0,0,0.12);
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 3px 0 rgba(0,0,0,0.12); }
+
+    .next-btn {
+        background: linear-gradient(135deg, var(--accent), #a084ee);
+        margin-top: 22px;
+    }
+
+    #yesBtn { background: linear-gradient(135deg, var(--yes-btn-color), #ff8fc0); }
+
+    #noBtn {
+        background-color: var(--no-btn-color);
+        color: #b23764;
+        box-shadow: 0 6px 0 rgba(178,55,100,0.15);
+    }
+
+    .hint-text {
+        font-size: 0.85rem;
+        color: var(--paragraph-color);
+        margin-top: 10px;
+        font-style: italic;
+        opacity: 0.8;
+    }
+
+    #memories-screen, #question-screen { display: none; }
+
+    .gif-row {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin: 18px 0;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .gif-row img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 3px solid white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transition: transform 0.2s ease;
+    }
+    .gif-row img:hover { transform: scale(1.08) rotate(-2deg); }
+
+    .center-gif {
+        width: 140px;
+        border-radius: 16px;
+        margin: 18px 0;
+        border: 3px solid white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .confetti-piece {
+        position: fixed;
+        top: -20px;
+        font-size: 1.4rem;
+        pointer-events: none;
+        z-index: 999;
+        animation: floatDown 3s linear forwards;
+    }
+    @keyframes floatDown {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ambient floating hearts -->
+<div id="heart-field"></div>
+
+<!-- =========================================
+     SCREEN 1: GREETING
+     ========================================= -->
+<div class="container" id="greeting-screen">
+    <div class="eyebrow">Alert: Best Friend Detected 🚨</div>
+    <h1>HII! Quratulain </h1>
+    <p>Warning: opening this may cause uncontrollable smiling. Proceed with caution (or don't, who am I kidding).</p>
+
+    <div class="gif-row">
+        <img src="1.gif" alt="GIF 1">
+        <img src="2.gif" alt="GIF 2">
+        <img src="3.gif" alt="GIF 3">
+    </div>
+    <button class="btn next-btn" onclick="showMemories()">Take a trip down memory lane ➔</button>
+</div>
+
+<!-- =========================================
+     SCREEN 2: MEMORIES SLIDER
+     ========================================= -->
+<div class="container" id="memories-screen">
+    <div class="eyebrow">Flashback Time ⏳</div>
+    <p>
+        Do you remember the very first day we met?<br>
+        <strong>June 26.</strong> A date that deserves its own national holiday, honestly.
+    </p>
+    <h1>Our Best Memories ✨</h1>
+    <div class="doodle-divider">• ✦ • ✦ •</div>
+
+    <div class="slider-container">
+        <img src="1.png" class="slide active" alt="Memory 1">
+        <img src="2.png" class="slide" alt="Memory 2">
+        <img src="3.png" class="slide" alt="Memory 3">
+        <img src="4.png" class="slide" alt="Memory 4">
+    </div>
+    <p class="slide-caption">↑ exhibit A, B, C and D in the case of "how did we even become friends"</p>
+
+    <p>
+        I didn't even know who you were. My facilitator wasn't taking my class that day, and there you were — someone else's facilitator, teaching so confidently that I secretly thought "okay, that person's cool." At that moment, I figured you were just a face I'd never see again. Plot twist incoming.
+    </p>
+    <img src="5.gif" class="center-gif" alt="Cute GIF">
+    <p>
+        But life had other ideas. We met again during the WDE course — both our facilitators mysteriously absent this time (coincidence? I choose to believe it was fate with a scheduling problem). We ended up facilitating together, and somehow one random breakout room quietly turned into our little group. I still can't explain how that happened. It just did.
+    </p>
+    <img src="8.gif" class="center-gif" alt="Cute GIF">
+    <p>
+        Soon you became my Expo partner. What started as "so what's the plan for the project" slowly turned into late-night conversations that had nothing to do with the project. Then came <strong>10th July</strong> — the night I told you my story. I don't know exactly what shifted after that, but somewhere in between all those conversations, we stopped being just teammates and quietly became friends.
+    </p>
+    <img src="4.gif" class="center-gif" alt="Cute GIF">
+    <p>
+        Looking back, it's honestly kind of funny — a missed class, a random breakout room, and one late-night conversation, and suddenly everything changed. I'm really grateful life crossed our paths like that. Thank you for listening without judging, showing up without being asked, and making this whole journey a lot more fun (and a lot less lonely).
+    </p>
+    <img src="6.gif" class="center-gif" alt="Cute GIF">
+    <p>
+        Some people show up in your life for a reason. I'm pretty convinced you're one of them.<br>
+        <strong>Happy Friendship Day. ❤️</strong>
+    </p>
+
+    <p style="font-style: italic; color: var(--yes-btn-color); font-weight: 700; font-size: 1.2rem;">
+        "Some friendships aren't planned — they just quietly happen, and then refuse to leave."
+    </p>
+
+    <p>I cherish every single memory we've made together, and I'm not even a little sorry about how sappy this page is.</p>
+
+    <button class="btn next-btn" onclick="showQuestion()">I have a very important question... ➔</button>
+</div>
+
+<!-- =========================================
+     SCREEN 3: THE CUTE QUESTION
+     ========================================= -->
+<div class="container" id="question-screen">
+    <div class="eyebrow">Final Boss Question 🎮</div>
+    <h1>So... 🥺</h1>
+    <div style="font-size: 3.2rem; margin: 12px 0;">🎀 💕 🎀</div>
+
+    <h2>Will you be my forever best friend?</h2>
+    <p class="hint-text">(there is only one correct answer, choose wisely)</p>
+    <h2>deko bht pyar se puch raha hun sach bolna if nibha pao... varna no bhi bol sakti ho </h2>
+
+    <div class="button-container">
+        <div class="buttons-row">
+            <button id="yesBtn" class="btn" onclick="celebrate()">YES!</button>
+            <button id="noBtn" class="btn" onmouseover="runAway()" ontouchstart="runAway()">NO</button>
+        </div>
+
+        <div id="sad-gifs-row" style="display: none; justify-content: center; gap: 15px; margin-top: 20px; width: 100%; flex-wrap: wrap;">
+            <img src="cat1.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px; border: 3px solid white;" alt="GIF 1">
+            <img src="heart-broken-broken-heart.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px; border: 3px solid white;" alt="GIF 2">
+            <img src="peach-and.gif" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px; border: 3px solid white;" alt="GIF 3">
+        </div>
+        <p id="chase-text" style="display:none; margin-top: 14px;" class="hint-text">the "NO" button is now legally required to run from you</p>
+        <p id="giveup-text" style="display:none; margin-top: 14px; font-weight: 700; color: var(--yes-btn-color);"></p>
+    </div>
+</div>
+
+<script>
+    /* ---------- ambient floating hearts ---------- */
+    const heartField = document.getElementById('heart-field');
+    const heartEmojis = ['💖','💕','✨','🎀','💗'];
+    for (let i = 0; i < 14; i++) {
+        const h = document.createElement('div');
+        h.className = 'float-heart';
+        h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (10 + Math.random() * 10) + 's';
+        h.style.animationDelay = (Math.random() * 12) + 's';
+        h.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+        heartField.appendChild(h);
+    }
+
+    /* ---------- slider ---------- */
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    let slideInterval;
+
+    function nextSlide() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    function showMemories() {
+        document.getElementById('greeting-screen').style.display = 'none';
+        document.getElementById('memories-screen').style.display = 'flex';
+        window.scrollTo(0, 0);
+        slideInterval = setInterval(nextSlide, 3000);
+    }
+
+    function showQuestion() {
+        document.getElementById('memories-screen').style.display = 'none';
+        document.getElementById('question-screen').style.display = 'flex';
+        window.scrollTo(0, 0);
+        clearInterval(slideInterval);
+    }
+
+    /* ---------- RUN AWAY LOGIC (now escalating and dramatic) ---------- */
+    let dodgeCount = 0;
+    const dodgeLines = [
+        "the \"NO\" button is now legally required to run from you",
+        "nice try. it's getting faster now",
+        "the button has started training for this",
+        "okay this is starting to feel personal",
+        "it's not you, it's just built different",
+        "at this point it's basically doing cardio",
+        "scientists are studying this button's stamina",
+        "it senses your cursor before you even move"
+    ];
+    const giveUpLines = [
+        "the \"NO\" button has filed for early retirement 🏳️",
+        "it tried its best. RIP little guy 🪦",
+        "NO button has left the chat permanently",
+        "even it knows the answer was always YES"
+    ];
+
+    function runAway() {
+        const btn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const sadGifsRow = document.getElementById('sad-gifs-row');
+        const chaseText = document.getElementById('chase-text');
+        const giveUpText = document.getElementById('giveup-text');
+
+        dodgeCount++;
+
+        // NO button shrinks with every failed attempt
+        const shrinkFactor = Math.max(0.35, 1 - dodgeCount * 0.08);
+        btn.style.transform = `scale(${shrinkFactor})`;
+
+        // YES button grows a little every time, because destiny
+        const growFactor = Math.min(1.6, 1 + dodgeCount * 0.06);
+        yesBtn.style.transform = `scale(${growFactor})`;
+        yesBtn.style.transition = 'transform 0.3s ease';
+
+        if (sadGifsRow) sadGifsRow.style.display = 'flex';
+        if (chaseText) {
+            chaseText.style.display = 'block';
+            chaseText.textContent = dodgeLines[Math.min(dodgeCount - 1, dodgeLines.length - 1)];
+        }
+
+        // after enough attempts, the NO button just gives up on life
+        if (dodgeCount >= 6) {
+            btn.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            btn.style.opacity = '0';
+            btn.style.transform = 'scale(0)';
+            setTimeout(() => btn.remove(), 600);
+            if (chaseText) chaseText.style.display = 'none';
+            if (giveUpText) {
+                giveUpText.style.display = 'block';
+                giveUpText.textContent = giveUpLines[Math.floor(Math.random() * giveUpLines.length)];
+            }
+            return;
+        }
+
+        if (btn.parentElement !== document.body) {
+            document.body.appendChild(btn);
+        }
+
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        const btnWidth = btn.offsetWidth || 100;
+        const btnHeight = btn.offsetHeight || 50;
+
+        const randomX = Math.floor(Math.random() * (screenWidth - btnWidth));
+        const randomY = Math.floor(Math.random() * (screenHeight - btnHeight));
+
+        btn.style.position = 'fixed';
+        btn.style.left = randomX + 'px';
+        btn.style.top = randomY + 'px';
+        btn.style.transition = 'left 0.25s ease, top 0.25s ease, transform 0.3s ease';
+    }
+
+    /* ---------- confetti ---------- */
+    function launchConfetti() {
+        const pieces = ['🎉','💖','✨','🎀','💕','🌸'];
+        for (let i = 0; i < 40; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti-piece';
+            c.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+            c.style.animationDuration = (2 + Math.random() * 2) + 's';
+            c.style.animationDelay = (Math.random() * 0.6) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+    }
+
+    function celebrate() {
+        launchConfetti();
+        const content = document.getElementById('question-screen');
+        content.innerHTML = `
+            <h1>YAY! 🎉</h1>
+            <img src="7.gif" style="border-radius: 15px; width: 220px; margin: 15px 0; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+            <h2>Knew you couldn't resist!</h2>
+            <p>Congratulations, you are now contractually stuck with me forever. No refunds, no exchanges. Happy Friendship Day! 💖</p>
+        `;
+        setTimeout(launchConfetti, 1200);
+    }
+</script>
+
+</body>
+</html>
